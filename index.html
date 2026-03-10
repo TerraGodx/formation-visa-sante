@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formation Visa & Santé — Life Cruise Destiny</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & ROOT ─────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy:      #0D1F3C;
+  --navy-mid:  #162848;
+  --navy-lt:   #1E3558;
+  --navy-deep: #06101E;
+  --gold:      #C9A84C;
+  --gold-lt:   #F0D89A;
+  --gold-pale: #FDF6E3;
+  --gold-dim:  rgba(201,168,76,.15);
+  --off:       #F7F5F0;
+  --grey:      #E8E4DA;
+  --grey-mid:  #ABA69A;
+  --grey-dark: #6A6458;
+  --text:      #1A1512;
+  --white:     #ffffff;
+  --green:     #2E7D52;
+  --green-bg:  #EAF5EE;
+  --orange:    #E07B39;
+  --orange-bg: #FEF0E6;
+  --red:       #C0392B;
+  --red-bg:    #FDECEA;
+  --sidebar-w: 260px;
+  --header-h:  60px;
+}
+
+html, body { height: 100%; font-family: 'Jost', sans-serif; background: var(--navy-deep); color: var(--text); overflow: hidden; }
+
+/* ── LAYOUT ───────────────────────────────────── */
+.app { display: flex; height: 100vh; overflow: hidden; }
+
+/* ── SIDEBAR ──────────────────────────────────── */
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--navy-deep);
+  border-right: 1px solid rgba(201,168,76,.12);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow-y: auto;
+  z-index: 10;
+}
+
+.sidebar-brand {
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid rgba(201,168,76,.12);
+}
+.sidebar-brand-tag {
+  font-family: 'Jost', sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+.sidebar-brand-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.2;
+}
+.sidebar-brand-sub {
+  font-size: 10px;
+  color: var(--grey-mid);
+  margin-top: 2px;
+  font-weight: 300;
+}
+
+.sidebar-section-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgba(201,168,76,.5);
+  padding: 18px 20px 8px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  transition: all .2s;
+  color: var(--grey-mid);
+  font-size: 13px;
+  font-weight: 400;
+  position: relative;
+}
+.nav-item:hover { background: rgba(255,255,255,.03); color: var(--white); }
+.nav-item.active {
+  background: rgba(201,168,76,.08);
+  border-left-color: var(--gold);
+  color: var(--gold-lt);
+  font-weight: 500;
+}
+.nav-item-icon { font-size: 15px; width: 20px; text-align: center; flex-shrink: 0; }
+.nav-item-badge {
+  margin-left: auto;
+  font-size: 9px;
+  font-weight: 700;
+  background: var(--gold);
+  color: var(--navy);
+  padding: 2px 6px;
+  border-radius: 10px;
+}
+
+.sidebar-progress {
+  margin-top: auto;
+  padding: 16px 20px;
+  border-top: 1px solid rgba(201,168,76,.12);
+}
+.progress-label { font-size: 10px; color: var(--grey-mid); margin-bottom: 8px; }
+.progress-bar-wrap { background: rgba(255,255,255,.06); border-radius: 10px; height: 5px; overflow: hidden; }
+.progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-lt)); border-radius: 10px; transition: width .5s; }
+.progress-text { font-size: 10px; color: var(--gold); margin-top: 6px; font-weight: 600; }
+
+/* ── MAIN ─────────────────────────────────────── */
+.main { flex: 1; display: flex; flex-direction: column; overflow: hidden; background: var(--off); }
+
+.main-header {
+  height: var(--header-h);
+  background: var(--white);
+  border-bottom: 1px solid var(--grey);
+  display: flex;
+  align-items: center;
+  padding: 0 28px;
+  gap: 16px;
+  flex-shrink: 0;
+}
+.main-header-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.main-header-sub { font-size: 12px; color: var(--grey-mid); margin-left: auto; }
+
+.main-content { flex: 1; overflow-y: auto; padding: 28px; }
+
+/* ── MODULE PANELS ────────────────────────────── */
+.module-panel { display: none; }
+.module-panel.active { display: block; animation: fadeIn .25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── SEARCH BAR ───────────────────────────────── */
+.search-wrap { position: relative; margin-bottom: 20px; }
+.search-input {
+  width: 100%;
+  padding: 12px 16px 12px 44px;
+  border: 1.5px solid var(--grey);
+  border-radius: 6px;
+  font-family: 'Jost', sans-serif;
+  font-size: 14px;
+  background: var(--white);
+  color: var(--text);
+  transition: border-color .2s;
+  outline: none;
+}
+.search-input:focus { border-color: var(--gold); }
+.search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--grey-mid); font-size: 16px; pointer-events: none; }
+
+/* ── ZONE TABS ────────────────────────────────── */
+.zone-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.zone-tab {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1.5px solid var(--grey);
+  background: var(--white);
+  color: var(--grey-dark);
+  transition: all .2s;
+  white-space: nowrap;
+}
+.zone-tab:hover { border-color: var(--gold); color: var(--navy); }
+.zone-tab.active { background: var(--navy); border-color: var(--navy); color: var(--gold-lt); }
+
+/* ── COUNTRY GRID ─────────────────────────────── */
+.country-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+
+/* ── COUNTRY CARD ─────────────────────────────── */
+.country-card {
+  background: var(--white);
+  border: 1px solid var(--grey);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all .2s;
+  border-top: 3px solid transparent;
+}
+.country-card:hover { box-shadow: 0 4px 20px rgba(13,31,60,.1); transform: translateY(-2px); }
+.country-card.badge-green { border-top-color: var(--green); }
+.country-card.badge-orange { border-top-color: var(--orange); }
+.country-card.badge-red { border-top-color: var(--red); }
+
+.card-header { padding: 12px 14px 10px; display: flex; align-items: center; justify-content: space-between; }
+.card-name { font-size: 14px; font-weight: 600; color: var(--navy); }
+.card-flag { font-size: 18px; margin-right: 8px; }
+.card-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 12px;
+}
+.card-badge.green { background: var(--green-bg); color: var(--green); }
+.card-badge.orange { background: var(--orange-bg); color: var(--orange); }
+.card-badge.red { background: var(--red-bg); color: var(--red); }
+
+.card-body { padding: 0 14px 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.card-field-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--grey-mid); margin-bottom: 2px; }
+.card-field-value { font-size: 12px; color: var(--text); line-height: 1.4; }
+.card-alert { margin: 0 14px 12px; background: rgba(192,57,43,.06); border-left: 2px solid var(--red); padding: 6px 10px; font-size: 11px; color: var(--red); line-height: 1.4; border-radius: 0 4px 4px 0; }
+.card-link { font-size: 11px; color: var(--gold); text-decoration: none; }
+.card-link:hover { text-decoration: underline; }
+
+/* ── DETAIL PANEL ─────────────────────────────── */
+.detail-overlay {
+  position: fixed; inset: 0; background: rgba(6,16,30,.7);
+  backdrop-filter: blur(4px);
+  z-index: 100; display: none; align-items: center; justify-content: center;
+}
+.detail-overlay.open { display: flex; animation: fadeIn .2s; }
+.detail-box {
+  background: var(--white);
+  width: 560px; max-width: 90vw; max-height: 85vh;
+  border-radius: 10px; overflow-y: auto;
+  box-shadow: 0 24px 64px rgba(6,16,30,.4);
+}
+.detail-top { background: var(--navy); padding: 22px 24px 18px; position: relative; }
+.detail-close {
+  position: absolute; top: 14px; right: 16px;
+  background: rgba(255,255,255,.1); border: none; color: var(--white);
+  width: 28px; height: 28px; border-radius: 50%; cursor: pointer;
+  font-size: 16px; display: flex; align-items: center; justify-content: center;
+  transition: background .2s;
+}
+.detail-close:hover { background: rgba(255,255,255,.2); }
+.detail-flag-name { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.detail-flag { font-size: 28px; }
+.detail-name { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; color: var(--white); }
+.detail-zone { font-size: 11px; color: var(--gold); font-weight: 500; letter-spacing: .08em; }
+.detail-body { padding: 20px 24px; }
+.detail-section-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--gold); margin: 16px 0 10px; border-bottom: 1px solid var(--grey); padding-bottom: 6px; }
+.detail-section-title:first-child { margin-top: 0; }
+.detail-row { display: flex; gap: 10px; margin-bottom: 8px; }
+.detail-row-label { font-size: 11px; font-weight: 600; color: var(--grey-dark); width: 140px; flex-shrink: 0; line-height: 1.5; }
+.detail-row-value { font-size: 13px; color: var(--text); line-height: 1.5; }
+.detail-alert { background: var(--red-bg); border-left: 3px solid var(--red); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 10px; font-size: 12px; color: var(--red); line-height: 1.5; }
+.detail-link { color: var(--gold); font-weight: 600; text-decoration: none; font-size: 13px; }
+.detail-link:hover { text-decoration: underline; }
+
+/* ── QUIZ MODULE ──────────────────────────────── */
+.quiz-wrap { max-width: 680px; margin: 0 auto; }
+.quiz-header { background: var(--navy); border-radius: 10px; padding: 24px 28px; margin-bottom: 22px; }
+.quiz-header h2 { font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--white); margin-bottom: 6px; }
+.quiz-header p { font-size: 13px; color: var(--grey-mid); }
+.quiz-progress-bar { margin-top: 16px; background: rgba(255,255,255,.1); border-radius: 10px; height: 6px; overflow: hidden; }
+.quiz-progress-fill { height: 100%; background: var(--gold); border-radius: 10px; transition: width .4s; }
+.quiz-q-num { font-size: 11px; color: var(--gold); font-weight: 600; margin-top: 8px; }
+
+.quiz-card { background: var(--white); border-radius: 10px; padding: 28px; border: 1px solid var(--grey); margin-bottom: 16px; }
+.quiz-question { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--navy); line-height: 1.4; margin-bottom: 20px; }
+.quiz-options { display: flex; flex-direction: column; gap: 10px; }
+.quiz-option {
+  padding: 12px 16px;
+  border: 1.5px solid var(--grey);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text);
+  transition: all .2s;
+  display: flex; align-items: center; gap: 10px;
+}
+.quiz-option:hover:not(.disabled) { border-color: var(--gold); background: var(--gold-pale); }
+.quiz-option.correct { border-color: var(--green); background: var(--green-bg); color: var(--green); font-weight: 600; }
+.quiz-option.wrong { border-color: var(--red); background: var(--red-bg); color: var(--red); }
+.quiz-option.disabled { cursor: default; }
+.quiz-option-letter { width: 24px; height: 24px; border-radius: 50%; background: var(--grey); color: var(--grey-dark); font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.quiz-option.correct .quiz-option-letter { background: var(--green); color: var(--white); }
+.quiz-option.wrong .quiz-option-letter { background: var(--red); color: var(--white); }
+
+.quiz-explanation { margin-top: 14px; padding: 12px 16px; background: var(--gold-pale); border-left: 3px solid var(--gold); border-radius: 0 6px 6px 0; font-size: 12px; color: var(--grey-dark); line-height: 1.6; display: none; }
+.quiz-explanation.show { display: block; }
+
+.quiz-nav { display: flex; gap: 12px; justify-content: flex-end; margin-top: 8px; }
+.btn { padding: 10px 24px; border-radius: 6px; font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; border: none; transition: all .2s; }
+.btn-primary { background: var(--navy); color: var(--gold-lt); }
+.btn-primary:hover { background: var(--navy-lt); }
+.btn-gold { background: var(--gold); color: var(--navy); }
+.btn-gold:hover { background: var(--gold-lt); }
+.btn:disabled { opacity: .4; cursor: default; }
+
+.quiz-result { text-align: center; padding: 40px 28px; background: var(--white); border-radius: 10px; border: 1px solid var(--grey); }
+.quiz-result-score { font-family: 'Cormorant Garamond', serif; font-size: 64px; font-weight: 700; color: var(--navy); line-height: 1; }
+.quiz-result-label { font-size: 14px; color: var(--grey-mid); margin-bottom: 20px; }
+.quiz-result-msg { font-size: 15px; color: var(--text); line-height: 1.7; margin-bottom: 28px; max-width: 420px; margin-left: auto; margin-right: auto; }
+.quiz-stars { font-size: 32px; margin-bottom: 14px; }
+
+/* ── STATS BAR ────────────────────────────────── */
+.stats-bar {
+  display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap;
+}
+.stat-pill {
+  background: var(--white); border: 1px solid var(--grey);
+  border-radius: 6px; padding: 8px 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+.stat-pill-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.stat-pill-num { font-size: 16px; font-weight: 700; color: var(--navy); font-family: 'Cormorant Garamond', serif; }
+.stat-pill-label { font-size: 11px; color: var(--grey-mid); }
+
+/* ── EMPTY STATE ──────────────────────────────── */
+.empty-state { text-align: center; padding: 60px 20px; color: var(--grey-mid); }
+.empty-state-icon { font-size: 40px; margin-bottom: 12px; opacity: .5; }
+.empty-state p { font-size: 14px; }
+
+/* ── SCROLLBAR ────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--grey); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--grey-mid); }
+
+/* ── SECTION TITLE ────────────────────────────── */
+.section-title { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+.section-sub { font-size: 13px; color: var(--grey-mid); margin-bottom: 20px; }
+
+/* ── RESPONSIVE ───────────────────────────────── */
+@media (max-width: 768px) {
+  .sidebar { width: 200px; }
+  :root { --sidebar-w: 200px; }
+  .country-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-brand-tag">Formation</div>
+      <div class="sidebar-brand-name">Visa & Santé<br>Croisières MSC</div>
+      <div class="sidebar-brand-sub">Life Cruise Destiny · Cyrille Déliot</div>
+    </div>
+
+    <div class="sidebar-section-label">Modules</div>
+
+    <div class="nav-item active" onclick="showModule('visa')">
+      <span class="nav-item-icon">🛂</span>
+      Visa par destination
+      <span class="nav-item-badge" id="badge-visa">60+</span>
+    </div>
+    <div class="nav-item" onclick="showModule('sante')">
+      <span class="nav-item-icon">⚕️</span>
+      Santé & Vaccins
+      <span class="nav-item-badge" id="badge-sante">60+</span>
+    </div>
+    <div class="nav-item" onclick="showModule('quiz')">
+      <span class="nav-item-icon">🎯</span>
+      Quiz de vérification
+    </div>
+
+    <div class="sidebar-section-label">Zones</div>
+    <div class="nav-item" onclick="filterZone('all'); setZoneNav(this)" style="font-size:12px;">
+      <span class="nav-item-icon">🌍</span> Toutes les zones
+    </div>
+    <div class="nav-item" onclick="filterZone('Méditerranée'); setZoneNav(this)" style="font-size:12px;">
+      <span class="nav-item-icon">🏛️</span> Méditerranée
+    </div>
+    <div class="nav-item" onclick="filterZone('Europe du Nord'); setZoneNav(this)" style="font-size:12px;">
+      <span class="nav-item-icon">🧊</span> Europe du Nord
+    </div>
+    <div class="nav-item" onclick="filterZone('Caraïbes'); setZoneNav(this)" style="font-size:12px;">
+      <span class="nav-item-icon">🌴</span> Caraïbes
+    </div>
+    <div class="nav-item" onclick="filterZone('Amérique du Sud'); setZoneNav(this)" style="font-size:12px;">
+      <span class="nav-item-icon">🗺️</span> Amérique du Sud
+    </div>
+    <div class="nav-item" onclick="filterZone('Océan Indien'); setZoneNav(this)" style="font-size:12px;">
+      <span class="nav-item-icon">🐋</span> Océan Indien
+    </div>
+    <div class="nav-item" onclick="filterZone('Asie'); setZoneNav(this)" style="font-size:12px;">
+      <span class="nav-item-icon">⛩️</span> Asie & Pacifique
+    </div>
+    <div class="nav-item" onclick="filterZone('Moyen-Orient'); setZoneNav(this)" style="font-size:12px;">
+      <span class="nav-item-icon">🕌</span> Moyen-Orient
+    </div>
+
+    <div class="sidebar-progress">
+      <div class="progress-label">Quiz complété</div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="sidebar-progress" style="width:0%"></div>
+      </div>
+      <div class="progress-text" id="sidebar-progress-text">0 / 20 questions</div>
+    </div>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <main class="main">
+    <div class="main-header">
+      <div class="main-header-title" id="header-title">🛂 Visa par destination</div>
+      <div class="main-header-sub" id="header-sub">Passeports européens · Mise à jour 2025</div>
+    </div>
+
+    <div class="main-content">
+
+      <!-- MODULE VISA -->
+      <div class="module-panel active" id="panel-visa">
+        <div class="section-title">Guide Visa MSC</div>
+        <p class="section-sub">Cliquez sur un pays pour voir le détail complet</p>
+
+        <div class="stats-bar" id="visa-stats"></div>
+
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input class="search-input" id="visa-search" placeholder="Rechercher un pays..." oninput="renderVisaCards()">
+        </div>
+        <div class="zone-tabs" id="visa-tabs"></div>
+        <div class="country-grid" id="visa-grid"></div>
+      </div>
+
+      <!-- MODULE SANTÉ -->
+      <div class="module-panel" id="panel-sante">
+        <div class="section-title">Guide Santé & Vaccins MSC</div>
+        <p class="section-sub">Cliquez sur un pays pour voir le détail complet</p>
+
+        <div class="stats-bar" id="sante-stats"></div>
+
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input class="search-input" id="sante-search" placeholder="Rechercher un pays..." oninput="renderSanteCards()">
+        </div>
+        <div class="zone-tabs" id="sante-tabs"></div>
+        <div class="country-grid" id="sante-grid"></div>
+      </div>
+
+      <!-- MODULE QUIZ -->
+      <div class="module-panel" id="panel-quiz">
+        <div class="quiz-wrap" id="quiz-container"></div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- DETAIL OVERLAY -->
+<div class="detail-overlay" id="detail-overlay" onclick="closeDetail(event)">
+  <div class="detail-box" id="detail-box"></div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// DONNÉES VISA
+// ═══════════════════════════════════════════
+const VISA_DATA = [
+  // MÉDITERRANÉE
+  { zone:'Méditerranée', name:'Espagne / Italie / Grèce / Croatie / Malte / Portugal', flag:'🇪🇺', badge:'green', type:'Espace Schengen', cout:'Gratuit', delai:'—', site:'', alerte:null },
+  { zone:'Méditerranée', name:'Turquie', flag:'🇹🇷', badge:'orange', type:'eVisa en ligne', cout:'~12 USD (~11 €)', delai:'Immédiat', site:'evisa.gov.tr', alerte:'À demander AVANT l\'embarquement — non disponible à l\'arrivée' },
+  { zone:'Méditerranée', name:'Égypte', flag:'🇪🇬', badge:'orange', type:'eVisa recommandé', cout:'~25 USD (~23 €)', delai:'Quelques jours', site:'visa2egypt.gov.eg', alerte:'Le eVisa évite les files d\'attente à Port-Saïd ou Alexandrie' },
+  { zone:'Méditerranée', name:'Israël', flag:'🇮🇱', badge:'green', type:'Accord bilatéral', cout:'Gratuit', delai:'—', site:'', alerte:'Vérifier les conditions d\'entrée avant départ — situation géopolitique variable' },
+  { zone:'Méditerranée', name:'Maroc', flag:'🇲🇦', badge:'green', type:'Accord bilatéral', cout:'Gratuit', delai:'—', site:'', alerte:null },
+  { zone:'Méditerranée', name:'Tunisie', flag:'🇹🇳', badge:'green', type:'Accord bilatéral (30j)', cout:'Gratuit', delai:'—', site:'', alerte:null },
+  { zone:'Méditerranée', name:'Algérie', flag:'🇩🇿', badge:'red', type:'Visa ambassade', cout:'Variable', delai:'3-4 semaines', site:'ambassade-algerie.fr', alerte:'Démarches longues — prévoir très à l\'avance' },
+  { zone:'Méditerranée', name:'Monténégro', flag:'🇲🇪', badge:'green', type:'Accord bilatéral', cout:'Gratuit', delai:'—', site:'', alerte:null },
+  // EUROPE DU NORD
+  { zone:'Europe du Nord', name:'Norvège / Islande', flag:'🇳🇴', badge:'green', type:'Espace Schengen', cout:'Gratuit', delai:'—', site:'', alerte:null },
+  { zone:'Europe du Nord', name:'Danemark / Suède / Finlande', flag:'🇩🇰', badge:'green', type:'Espace Schengen', cout:'Gratuit', delai:'—', site:'', alerte:null },
+  { zone:'Europe du Nord', name:'Estonie / Lettonie / Lituanie', flag:'🇪🇪', badge:'green', type:'Espace Schengen', cout:'Gratuit', delai:'—', site:'', alerte:null },
+  { zone:'Europe du Nord', name:'Royaume-Uni', flag:'🇬🇧', badge:'orange', type:'ETA depuis jan. 2025', cout:'~10 GBP (~12 €)', delai:'Quelques minutes', site:'gov.uk/apply-for-an-eta', alerte:'Obligatoire pour les ressortissants UE depuis janvier 2025. À demander avant départ.' },
+  { zone:'Europe du Nord', name:'Allemagne / Pays-Bas / Belgique', flag:'🇩🇪', badge:'green', type:'Espace Schengen', cout:'Gratuit', delai:'—', site:'', alerte:null },
+  // CARAÏBES
+  { zone:'Caraïbes', name:'États-Unis (escale)', flag:'🇺🇸', badge:'red', type:'ESTA en ligne', cout:'21 USD (~19 €)', delai:'72h minimum', site:'esta.cbp.dhs.gov', alerte:'OBLIGATOIRE même pour une escale d\'une journée. Valable 2 ans. À demander bien avant le départ.' },
+  { zone:'Caraïbes', name:'Mexique', flag:'🇲🇽', badge:'green', type:'Accord bilatéral', cout:'Gratuit', delai:'—', site:'', alerte:'Carte FMM à remplir à bord ou à l\'arrivée' },
+  { zone:'Caraïbes', name:'Panama / Costa Rica', flag:'🇵🇦', badge:'green', type:'Accord bilatéral (90j)', cout:'Gratuit', delai:'—', site:'', alerte:null },
+  { zone:'Caraïbes', name:'Colombie', flag:'🇨🇴', badge:'green', type:'Accord bilatéral (90j)', cout:'Gratuit', delai:'—', site:'', alerte:null },
+  { zone:'Caraïbes', name:'Jamaïque', flag:'🇯🇲', badge:'green', type:'Accord bilatéral', cout:'Gratuit', delai:'—', site:'', alerte:null },
+  { zone:'Caraïbes', name:'Bahamas', flag:'🇧🇸', badge:'green', type:'Accord bilatéral', cout:'Gratuit', delai:'—', site:'', alerte:null },
+  { zone:'Caraïbes', name:'République Dominicaine', flag:'🇩🇴', badge:'green', type:'Accord bilatéral', cout:'Gratuit', delai:'—', site:'Taxe touristique incluse billet MSC', alerte:null },
+  { zone:'Caraïbes', name:'Barbade', flag:'🇧🇧', badge:'green', type:'Accord bilatéral (6 mois)', cout:'Gratuit', delai:'—', site:'', alerte:null },
+  { zone:'Caraïbes', name:'Martinique / Guadeloupe', flag:'🇫🇷', badge:'green', type:'Territoire français', cout:'Gratuit', delai:'—', site:'', alerte:null },
+  { zone:'Caraïbes', name:'Curaçao', flag:'🇨🇼', badge:'green', type:'Accord bilatéral (30j)', cout:'Gratuit', delai:'—', site:'', alerte:null },
+  // AMÉRIQUE DU SUD
+  { zone:'Amérique du Sud', name:'Brésil', flag:'🇧🇷', badge:'orange', type:'eVisa en ligne', cout:'~80 BRL (~14 €)', delai:'Quelques jours', site:'gov.br/pt-br/servicos/obter-visto-eletronico', alerte:'Passeport français : visa requis depuis 2024. À demander avant départ.' },
+  { zone:'Amérique du Sud', name:'Argentine', flag:'🇦🇷', badge:'green', type:'Accord bilatéral (90j)', cout:'Gratuit', delai:'—', site:'', alerte:null },
+  { zone:'Amérique du Sud', name:'Uruguay', flag:'🇺🇾', badge:'green', type:'Accord bilatéral (90j)', cout:'Gratuit', delai:'—', site:'', alerte:null },
+  { zone:'Amérique du Sud', name:'Chili', flag:'🇨🇱', badge:'green', type:'Accord bilatéral (90j)', cout:'Gratuit', delai:'—', site:'', alerte:null },
+  { zone:'Amérique du Sud', name:'Pérou / Équateur', flag:'🇵🇪', badge:'green', type:'Accord bilatéral (90j)', cout:'Gratuit', delai:'—', site:'', alerte:null },
+  // OCÉAN INDIEN
+  { zone:'Océan Indien', name:'Afrique du Sud', flag:'🇿🇦', badge:'green', type:'Accord bilatéral (30j)', cout:'Gratuit', delai:'—', site:'dha.gov.za', alerte:'Passeport valide 30 jours AU MOINS après la date de retour. 2 pages vierges obligatoires.' },
+  { zone:'Océan Indien', name:'Madagascar', flag:'🇲🇬', badge:'orange', type:'Visa à l\'arrivée', cout:'~35 USD (~32 €)', delai:'À l\'arrivée', site:'', alerte:'Paiement en USD ou EUR recommandé' },
+  { zone:'Océan Indien', name:'Maurice', flag:'🇲🇺', badge:'green', type:'Accord bilatéral (60j)', cout:'Gratuit', delai:'—', site:'', alerte:null },
+  { zone:'Océan Indien', name:'La Réunion', flag:'🇫🇷', badge:'green', type:'Territoire français', cout:'Gratuit', delai:'—', site:'', alerte:null },
+  { zone:'Océan Indien', name:'Mozambique', flag:'🇲🇿', badge:'orange', type:'Visa à l\'arrivée', cout:'~50 USD (~46 €)', delai:'À l\'arrivée', site:'', alerte:'Préférer obtenir le visa avant départ via ambassade' },
+  { zone:'Océan Indien', name:'Kenya', flag:'🇰🇪', badge:'orange', type:'eVisa en ligne', cout:'~50 USD (~46 €)', delai:'3-5 jours', site:'evisa.go.ke', alerte:null },
+  { zone:'Océan Indien', name:'Tanzanie', flag:'🇹🇿', badge:'orange', type:'eVisa en ligne', cout:'~50 USD (~46 €)', delai:'3-5 jours', site:'immigration.go.tz', alerte:null },
+  { zone:'Océan Indien', name:'Seychelles', flag:'🇸🇨', badge:'green', type:'Accord bilatéral', cout:'Gratuit', delai:'—', site:'', alerte:'Permis de séjour délivré à l\'arrivée automatiquement' },
+  // ASIE
+  { zone:'Asie', name:'Japon', flag:'🇯🇵', badge:'green', type:'Accord bilatéral (90j)', cout:'Gratuit', delai:'—', site:'', alerte:'Système Visit Japan Web recommandé pour l\'enregistrement' },
+  { zone:'Asie', name:'Singapour', flag:'🇸🇬', badge:'green', type:'Accord bilatéral (30j)', cout:'Gratuit', delai:'—', site:'', alerte:null },
+  { zone:'Asie', name:'Vietnam', flag:'🇻🇳', badge:'orange', type:'eVisa en ligne', cout:'~25 USD (~23 €)', delai:'3 jours ouvrés', site:'evisa.xuatnhapcanh.gov.vn', alerte:'Valable 90 jours, entrées multiples. À demander avant départ.' },
+  { zone:'Asie', name:'Thaïlande', flag:'🇹🇭', badge:'green', type:'Exemption visa (30j)', cout:'Gratuit', delai:'—', site:'', alerte:'Thailand Digital Arrival Card à remplir en ligne avant l\'arrivée' },
+  { zone:'Asie', name:'Inde', flag:'🇮🇳', badge:'red', type:'e-Visa tourisme', cout:'~25 USD (~23 €)', delai:'3-5 jours ouvrés', site:'indianvisaonline.gov.in', alerte:'ATTENTION : le e-Visa est valable 60 jours à partir de la délivrance, pas de l\'arrivée.' },
+  { zone:'Asie', name:'Sri Lanka', flag:'🇱🇰', badge:'orange', type:'ETA en ligne', cout:'~20 USD (~18 €)', delai:'24-72h', site:'eta.gov.lk', alerte:'Vérifier le site officiel — nombreux sites frauduleux' },
+  { zone:'Asie', name:'Malaisie', flag:'🇲🇾', badge:'green', type:'Accord bilatéral (90j)', cout:'Gratuit', delai:'—', site:'', alerte:null },
+  { zone:'Asie', name:'Australie', flag:'🇦🇺', badge:'orange', type:'ETA via app officielle', cout:'~20 AUD (~12 €)', delai:'Immédiat', site:'immi.homeaffairs.gov.au', alerte:'L\'ETA se demande via l\'app officielle "Australian ETA". Aucun tampon dans le passeport.' },
+  { zone:'Asie', name:'Nouvelle-Zélande', flag:'🇳🇿', badge:'orange', type:'NZeTA en ligne', cout:'~17 NZD (~10 €)', delai:'72h', site:'immigration.govt.nz', alerte:'En plus du NZeTA, une taxe de conservation de ~35 NZD est due.' },
+  { zone:'Asie', name:'Indonésie (Bali)', flag:'🇮🇩', badge:'green', type:'Visa arrivée gratuit (30j)', cout:'Gratuit', delai:'—', site:'', alerte:null },
+  { zone:'Asie', name:'Philippines', flag:'🇵🇭', badge:'green', type:'Accord bilatéral (30j)', cout:'Gratuit', delai:'—', site:'', alerte:null },
+  // MOYEN-ORIENT
+  { zone:'Moyen-Orient', name:'Émirats Arabes Unis', flag:'🇦🇪', badge:'green', type:'Visa automatique arrivée', cout:'Gratuit', delai:'—', site:'', alerte:'Dress code strict à respecter dans les lieux publics.' },
+  { zone:'Moyen-Orient', name:'Qatar', flag:'🇶🇦', badge:'green', type:'Accord bilatéral (30j)', cout:'Gratuit', delai:'—', site:'', alerte:null },
+  { zone:'Moyen-Orient', name:'Oman', flag:'🇴🇲', badge:'orange', type:'eVisa recommandé', cout:'~20 OMR (~48 €)', delai:'24-48h', site:'evisa.rop.gov.om', alerte:'Le eVisa évite les files d\'attente à l\'arrivée' },
+  { zone:'Moyen-Orient', name:'Jordanie', flag:'🇯🇴', badge:'orange', type:'Visa à l\'arrivée', cout:'~40 JOD (~53 €)', delai:'À l\'arrivée', site:'', alerte:'Si Pétra inclus : le Jordan Pass (visa + Pétra) est plus économique' },
+  { zone:'Moyen-Orient', name:'Arabie Saoudite', flag:'🇸🇦', badge:'orange', type:'eVisa tourisme', cout:'~535 SAR (~130 €)', delai:'Quelques minutes', site:'visa.visitsaudi.com', alerte:'Codes vestimentaires stricts à respecter.' },
+  { zone:'Moyen-Orient', name:'Bahreïn', flag:'🇧🇭', badge:'orange', type:'eVisa en ligne', cout:'~9 BHD (~24 €)', delai:'Quelques minutes', site:'evisa.gov.bh', alerte:null },
+];
+
+// ═══════════════════════════════════════════
+// DONNÉES SANTÉ
+// ═══════════════════════════════════════════
+const SANTE_DATA = [
+  // MÉDITERRANÉE
+  { zone:'Méditerranée', name:'Espagne / Italie / Grèce / Croatie / Malte', flag:'🇪🇺', badge:'green', vaccins_oblig:'Aucun', vaccins_recomm:'Vaccins courants à jour (DTP, ROR)', risques:'Faible — standards européens', pharmacie:'Suffisante', urgence:'112 (Europe)', alerte:null },
+  { zone:'Méditerranée', name:'Turquie', flag:'🇹🇷', badge:'orange', vaccins_oblig:'Aucun', vaccins_recomm:'Hépatite A, Typhoïde', risques:'Gastro-entérites fréquentes — eau du robinet à éviter', pharmacie:'Suffisante', urgence:'112', alerte:'Ne boire que de l\'eau en bouteille capsulée — même pour se brosser les dents' },
+  { zone:'Méditerranée', name:'Égypte', flag:'🇪🇬', badge:'orange', vaccins_oblig:'Aucun', vaccins_recomm:'Hépatite A, Typhoïde', risques:'Turista très fréquente — glaçons et crudités à éviter. Chaleur intense (40°C+)', pharmacie:'Limitée — emporter antidiarrhéiques', urgence:'123', alerte:'En cas de symptômes digestifs à bord : signalez-vous à l\'infirmerie MSC immédiatement' },
+  { zone:'Méditerranée', name:'Israël', flag:'🇮🇱', badge:'green', vaccins_oblig:'Aucun', vaccins_recomm:'Vaccins courants suffisants', risques:'Faible — système de santé excellent', pharmacie:'Bonne', urgence:'101 (Magen David Adom)', alerte:'Vérifier les recommandations du Quai d\'Orsay avant départ' },
+  { zone:'Méditerranée', name:'Maroc', flag:'🇲🇦', badge:'orange', vaccins_oblig:'Aucun', vaccins_recomm:'Hépatite A, Typhoïde', risques:'Gastro-entérites possibles — eau en bouteille obligatoire', pharmacie:'Suffisante', urgence:'15 (SAMU Maroc)', alerte:null },
+  { zone:'Méditerranée', name:'Tunisie', flag:'🇹🇳', badge:'green', vaccins_oblig:'Aucun', vaccins_recomm:'Hépatite A', risques:'Précautions alimentaires usuelles', pharmacie:'Suffisante', urgence:'190', alerte:null },
+  // EUROPE DU NORD
+  { zone:'Europe du Nord', name:'Norvège / Islande', flag:'🇳🇴', badge:'green', vaccins_oblig:'Aucun', vaccins_recomm:'Vaccins courants suffisants', risques:'Hypothermie en excursion — vêtements chauds imperméables indispensables', pharmacie:'Bonne', urgence:'113 / 112', alerte:'Protéger les extrémités même en été dans les fjords' },
+  { zone:'Europe du Nord', name:'Danemark / Suède / Finlande', flag:'🇩🇰', badge:'green', vaccins_oblig:'Aucun', vaccins_recomm:'Vaccins courants suffisants', risques:'Tiques en zone boisée (encéphalite TBE en Finlande)', pharmacie:'Excellente', urgence:'112', alerte:null },
+  { zone:'Europe du Nord', name:'Estonie / Lettonie / Lituanie', flag:'🇪🇪', badge:'orange', vaccins_oblig:'Aucun', vaccins_recomm:'TBE (encéphalite à tiques) si randonnée en forêt', risques:'Tiques présentes mai-octobre — vérifier le corps après excursion', pharmacie:'Bonne', urgence:'112', alerte:'Le vaccin TBE se fait en 2-3 doses sur plusieurs semaines — anticiper' },
+  { zone:'Europe du Nord', name:'Royaume-Uni', flag:'🇬🇧', badge:'orange', vaccins_oblig:'Aucun', vaccins_recomm:'Vaccins courants suffisants', risques:'Faible risque sanitaire', pharmacie:'Excellente', urgence:'999', alerte:'La Carte Européenne d\'Assurance Maladie n\'est plus valable depuis le Brexit — prévoir assurance voyage' },
+  // CARAÏBES
+  { zone:'Caraïbes', name:'États-Unis (escale)', flag:'🇺🇸', badge:'orange', vaccins_oblig:'Aucun', vaccins_recomm:'Vaccins courants suffisants', risques:'Soins excellents mais très coûteux sans assurance', pharmacie:'Bonne', urgence:'911', alerte:'Assurance voyage OBLIGATOIRE : une nuit en hôpital américain peut dépasser 10 000 $' },
+  { zone:'Caraïbes', name:'Mexique', flag:'🇲🇽', badge:'orange', vaccins_oblig:'Aucun', vaccins_recomm:'Hépatite A, Typhoïde', risques:'Dengue présente — moustiques actifs jour et nuit. Turista fréquente', pharmacie:'Limitée — emporter antidiarrhéiques', urgence:'911', alerte:'Répulsif anti-moustiques DEET ou Icaridine dès le débarquement' },
+  { zone:'Caraïbes', name:'Panama / Costa Rica', flag:'🇵🇦', badge:'red', vaccins_oblig:'Fièvre jaune si transit zone endémique', vaccins_recomm:'Hépatite A, Typhoïde', risques:'Dengue, Zika, Chikungunya présents', pharmacie:'Limitée', urgence:'911', alerte:'Le Zika est dangereux pour les femmes enceintes — consulter un médecin avant tout voyage' },
+  { zone:'Caraïbes', name:'Colombie', flag:'🇨🇴', badge:'red', vaccins_oblig:'Fièvre jaune recommandée', vaccins_recomm:'Hépatite A, Typhoïde, antipaludéen zones intérieures', risques:'Dengue côtes caraïbes. Fièvre jaune dans certaines régions', pharmacie:'Variable', urgence:'123', alerte:'Le vaccin fièvre jaune doit être fait 10 jours avant le départ — certificat international exigible' },
+  { zone:'Caraïbes', name:'Jamaïque', flag:'🇯🇲', badge:'orange', vaccins_oblig:'Aucun', vaccins_recomm:'Hépatite A', risques:'Dengue présente. Eau en bouteille', pharmacie:'Suffisante', urgence:'110', alerte:null },
+  { zone:'Caraïbes', name:'Bahamas / Barbade / Curaçao', flag:'🇧🇸', badge:'green', vaccins_oblig:'Aucun', vaccins_recomm:'Vaccins courants suffisants', risques:'Dengue possible mais risque modéré. Soleil intense', pharmacie:'Bonne zones touristiques', urgence:'911', alerte:'Crème solaire indice 50+ — brûlures sévères fréquentes sous les tropiques' },
+  { zone:'Caraïbes', name:'République Dominicaine', flag:'🇩🇴', badge:'orange', vaccins_oblig:'Aucun', vaccins_recomm:'Hépatite A, Typhoïde', risques:'Dengue présente. Eau en bouteille', pharmacie:'Suffisante', urgence:'911', alerte:null },
+  { zone:'Caraïbes', name:'Martinique / Guadeloupe', flag:'🇫🇷', badge:'orange', vaccins_oblig:'Aucun', vaccins_recomm:'Vaccins courants suffisants', risques:'Dengue cyclique — épidémies régulières. Territoire français', pharmacie:'Excellente (CHU)', urgence:'15 / 112', alerte:'Consulter le bulletin épidémiologique Santé Publique France avant départ' },
+  // AMÉRIQUE DU SUD
+  { zone:'Amérique du Sud', name:'Brésil', flag:'🇧🇷', badge:'red', vaccins_oblig:'Fièvre jaune fortement recommandée', vaccins_recomm:'Hépatite A, Typhoïde, Rage si contact animaux', risques:'Dengue, Zika, Chikungunya présents. Fièvre jaune dans certains États', pharmacie:'Variable', urgence:'192 (SAMU)', alerte:'Certificat fièvre jaune peut être exigé à l\'entrée — se renseigner selon itinéraire' },
+  { zone:'Amérique du Sud', name:'Argentine', flag:'🇦🇷', badge:'green', vaccins_oblig:'Aucun', vaccins_recomm:'Hépatite A', risques:'Risque faible côtes et Buenos Aires', pharmacie:'Bonne grandes villes', urgence:'107', alerte:null },
+  { zone:'Amérique du Sud', name:'Uruguay / Chili', flag:'🇺🇾', badge:'green', vaccins_oblig:'Aucun', vaccins_recomm:'Vaccins courants suffisants', risques:'Risque faible. Hypothermie possible en Patagonie', pharmacie:'Bonne', urgence:'105 / 131', alerte:'En Patagonie : s\'équiper pour températures polaires même en été austral' },
+  { zone:'Amérique du Sud', name:'Pérou / Équateur', flag:'🇵🇪', badge:'orange', vaccins_oblig:'Fièvre jaune si zones forestières', vaccins_recomm:'Hépatite A, Typhoïde', risques:'Mal des montagnes si excursion altitude. Dengue côtes nord', pharmacie:'Variable', urgence:'117 / 911', alerte:'Le mal des montagnes peut survenir dès 2500m — descendre immédiatement si symptômes' },
+  // OCÉAN INDIEN
+  { zone:'Océan Indien', name:'Afrique du Sud', flag:'🇿🇦', badge:'orange', vaccins_oblig:'Aucun', vaccins_recomm:'Hépatite A. Antipaludéen si Kruger/zones rurales', risques:'Paludisme uniquement dans zones précises. Le Cap et Durban sans risque', pharmacie:'Bonne grandes villes', urgence:'112', alerte:'Pour les excursions safari : antipaludéen et répulsif indispensables' },
+  { zone:'Océan Indien', name:'Madagascar', flag:'🇲🇬', badge:'red', vaccins_oblig:'Aucun', vaccins_recomm:'Antipaludéen OBLIGATOIRE, Hépatite A, Typhoïde, Rage', risques:'Paludisme toute l\'année. Eau impropre. Infrastructures médicales très limitées', pharmacie:'Très limitée — emporter pharmacie complète', urgence:'—', alerte:'La pharmacie MSC est votre principal recours — signalez tout symptôme fébrile immédiatement' },
+  { zone:'Océan Indien', name:'Maurice', flag:'🇲🇺', badge:'orange', vaccins_oblig:'Aucun', vaccins_recomm:'Hépatite A', risques:'Dengue présente (épidémies cycliques). Soins corrects', pharmacie:'Bonne', urgence:'999 / 114', alerte:'Consulter le bulletin Dengue avant départ — Maurice a connu plusieurs épidémies' },
+  { zone:'Océan Indien', name:'La Réunion', flag:'🇫🇷', badge:'orange', vaccins_oblig:'Aucun', vaccins_recomm:'Vaccins courants suffisants', risques:'Dengue et Chikungunya cycliques. CHU de qualité', pharmacie:'Excellente', urgence:'15 / 112', alerte:null },
+  { zone:'Océan Indien', name:'Mozambique', flag:'🇲🇿', badge:'red', vaccins_oblig:'Fièvre jaune recommandée', vaccins_recomm:'Antipaludéen OBLIGATOIRE, Hépatite A, Typhoïde', risques:'Paludisme très présent. Eau impropre. Infrastructures précaires', pharmacie:'Très limitée', urgence:'117', alerte:'Commencer l\'antipaludéen 1 à 2 semaines AVANT le départ' },
+  { zone:'Océan Indien', name:'Kenya / Tanzanie', flag:'🇰🇪', badge:'red', vaccins_oblig:'Fièvre jaune recommandée', vaccins_recomm:'Antipaludéen OBLIGATOIRE, Hépatite A, Typhoïde, Rage', risques:'Paludisme présent. Mombasa et Zanzibar : risque modéré à élevé', pharmacie:'Limitée', urgence:'999 / 112', alerte:'Safari après croisière : antipaludéen, répulsif et filet moustiquaire indispensables' },
+  { zone:'Océan Indien', name:'Seychelles', flag:'🇸🇨', badge:'green', vaccins_oblig:'Aucun', vaccins_recomm:'Vaccins courants suffisants', risques:'Risque faible. Dengue possible. Soleil équatorial intense', pharmacie:'Correcte', urgence:'999', alerte:null },
+  // ASIE
+  { zone:'Asie', name:'Japon', flag:'🇯🇵', badge:'green', vaccins_oblig:'Aucun', vaccins_recomm:'Vaccins courants suffisants', risques:'Risque très faible — système de santé excellent', pharmacie:'Excellente', urgence:'119', alerte:'Emporter vos médicaments habituels — noms japonais différents des noms européens' },
+  { zone:'Asie', name:'Singapour', flag:'🇸🇬', badge:'green', vaccins_oblig:'Aucun', vaccins_recomm:'Vaccins courants suffisants', risques:'Risque très faible. Dengue présente mais modérée', pharmacie:'Excellente', urgence:'995', alerte:null },
+  { zone:'Asie', name:'Vietnam', flag:'🇻🇳', badge:'orange', vaccins_oblig:'Aucun', vaccins_recomm:'Hépatite A, Typhoïde', risques:'Dengue présente. Eau en bouteille. Gastros fréquentes', pharmacie:'Suffisante zones touristiques', urgence:'115', alerte:'Éviter glaces, jus avec glaçons et crudités non lavées à l\'eau en bouteille' },
+  { zone:'Asie', name:'Thaïlande', flag:'🇹🇭', badge:'orange', vaccins_oblig:'Aucun', vaccins_recomm:'Hépatite A, Typhoïde. Rage si contact animaux', risques:'Dengue présente. Gastros possibles', pharmacie:'Bonne zones touristiques', urgence:'1669', alerte:null },
+  { zone:'Asie', name:'Inde', flag:'🇮🇳', badge:'red', vaccins_oblig:'Aucun', vaccins_recomm:'Hépatite A, Typhoïde FORTEMENT conseillés. Antipaludéen. Rage', risques:'Risque élevé : gastros, typhoïde, dengue, paludisme. Eau impérative en bouteille', pharmacie:'Limitée — emporter pharmacie complète', urgence:'112 / 102', alerte:'Destination la plus exigeante sanitairement — consultez un médecin du voyage avant départ' },
+  { zone:'Asie', name:'Sri Lanka', flag:'🇱🇰', badge:'orange', vaccins_oblig:'Aucun', vaccins_recomm:'Hépatite A, Typhoïde. Antipaludéen si zones rurales', risques:'Dengue présente. Eau en bouteille', pharmacie:'Correcte zones touristiques', urgence:'1990', alerte:null },
+  { zone:'Asie', name:'Australie', flag:'🇦🇺', badge:'green', vaccins_oblig:'Aucun', vaccins_recomm:'Vaccins courants suffisants', risques:'UV extrêmes. Faune dangereuse (serpents, méduses) zones naturelles', pharmacie:'Excellente', urgence:'000', alerte:'Crème solaire SPF 50+ obligatoire — UV australiens parmi les plus élevés au monde' },
+  { zone:'Asie', name:'Indonésie (Bali)', flag:'🇮🇩', badge:'orange', vaccins_oblig:'Aucun', vaccins_recomm:'Hépatite A, Typhoïde, Rage', risques:'Dengue présente. Rage présente (chiens, singes) — ne pas toucher les animaux', pharmacie:'Correcte zones touristiques', urgence:'118', alerte:'En cas de morsure animale : lavage immédiat 15 min et consultation urgente même à bord' },
+  // MOYEN-ORIENT
+  { zone:'Moyen-Orient', name:'Émirats Arabes Unis', flag:'🇦🇪', badge:'green', vaccins_oblig:'Aucun', vaccins_recomm:'Vaccins courants suffisants', risques:'Chaleur extrême (45°C+ en été) — hydratation constante. Soins de classe mondiale', pharmacie:'Excellente', urgence:'998 / 999', alerte:'En été : limiter activités extérieures en milieu de journée — risque coup de chaleur sévère' },
+  { zone:'Moyen-Orient', name:'Qatar', flag:'🇶🇦', badge:'green', vaccins_oblig:'Aucun', vaccins_recomm:'Vaccins courants suffisants', risques:'Risque faible. Chaleur extrême en été', pharmacie:'Excellente', urgence:'999', alerte:null },
+  { zone:'Moyen-Orient', name:'Oman', flag:'🇴🇲', badge:'orange', vaccins_oblig:'Aucun', vaccins_recomm:'Hépatite A. Antipaludéen si zones rurales sud', risques:'Chaleur très intense. Risque paludisme faible zones côtières', pharmacie:'Bonne à Mascate', urgence:'9999', alerte:null },
+  { zone:'Moyen-Orient', name:'Jordanie', flag:'🇯🇴', badge:'green', vaccins_oblig:'Aucun', vaccins_recomm:'Hépatite A, Typhoïde', risques:'Précautions alimentaires. Chaleur intense', pharmacie:'Correcte', urgence:'911', alerte:'À Pétra : chaleur + marche importante — chapeau, eau en quantité et chaussures fermées' },
+  { zone:'Moyen-Orient', name:'Arabie Saoudite', flag:'🇸🇦', badge:'orange', vaccins_oblig:'Méningite ACYW135 si Hajj/Omra', vaccins_recomm:'Hépatite A', risques:'Chaleur extrême. MERS-CoV — précautions contact dromadaires', pharmacie:'Bonne grandes villes', urgence:'911 / 997', alerte:'Ne pas approcher ni toucher les dromadaires — vecteur potentiel du MERS-CoV' },
+  { zone:'Moyen-Orient', name:'Bahreïn', flag:'🇧🇭', badge:'green', vaccins_oblig:'Aucun', vaccins_recomm:'Vaccins courants suffisants', risques:'Risque faible. Chaleur intense', pharmacie:'Bonne', urgence:'999', alerte:null },
+];
+
+// ═══════════════════════════════════════════
+// DONNÉES QUIZ (20 questions)
+// ═══════════════════════════════════════════
+const QUIZ_DATA = [
+  { q: "L'ESTA américain est-il obligatoire même pour une simple escale d'une journée ?", opts: ["Non, seulement pour un séjour de plus de 24h", "Oui, obligatoire dès qu'on met le pied sur le territoire américain", "Non, MSC gère les autorisations pour vous", "Oui, mais seulement si on quitte le port"], answer: 1, expl: "L'ESTA est obligatoire pour toute entrée sur le territoire américain, même pour une escale d'une journée à quai. À demander sur esta.cbp.dhs.gov au moins 72h avant le départ." },
+  { q: "L'ETA britannique est obligatoire pour les ressortissants de l'Union Européenne depuis :", opts: ["Juin 2021 (Brexit)", "Janvier 2025", "Juillet 2023", "Il n'est pas encore obligatoire"], answer: 1, expl: "L'ETA britannique est devenu obligatoire pour les ressortissants UE en janvier 2025. Il se demande sur gov.uk/apply-for-an-eta et coûte ~10 GBP (~12 €)." },
+  { q: "Pour la Turquie, le eVisa peut-il s'obtenir à l'arrivée au port ?", opts: ["Oui, à tous les ports de croisière", "Non, il doit être obtenu avant l'embarquement", "Oui, mais avec des frais supplémentaires", "Non, la Turquie ne requiert pas de visa"], answer: 1, expl: "Le eVisa turc doit être obtenu en ligne AVANT l'embarquement sur evisa.gov.tr. Il n'est pas disponible à l'arrivée dans les ports." },
+  { q: "Quel document est exigé pour entrer en Colombie en croisière (escale côte caraïbe) ?", opts: ["Un visa ambassade obligatoire", "Aucune formalité particulière", "La fièvre jaune est fortement recommandée et le certificat peut être exigé", "Un passeport biométrique uniquement"], answer: 2, expl: "La vaccination contre la fièvre jaune est fortement recommandée pour la Colombie. Le certificat international peut être exigé. Le vaccin doit être fait 10 jours avant le départ." },
+  { q: "Pour l'Afrique du Sud, combien de pages vierges dans le passeport sont obligatoires ?", opts: ["1 page vierge", "2 pages vierges", "3 pages vierges", "Aucune exigence particulière"], answer: 1, expl: "L'Afrique du Sud exige 2 pages vierges dans le passeport. De plus, le passeport doit être valide au moins 30 jours APRÈS la date de retour." },
+  { q: "Pour le Brésil, quel est le statut du visa pour les ressortissants français en 2024 ?", opts: ["Pas de visa requis", "eVisa requis (~14 €)", "Visa ambassade obligatoire", "Visa à l'arrivée disponible"], answer: 1, expl: "Depuis 2024, le passeport français nécessite un eVisa pour entrer au Brésil, disponible sur le site gouvernemental brésilien pour ~80 BRL (~14 €)." },
+  { q: "Le eVisa indien est valable combien de jours à partir de la date de délivrance ?", opts: ["90 jours", "30 jours", "60 jours", "180 jours"], answer: 2, expl: "ATTENTION : le e-Visa indien est valable 60 jours à partir de la date de DÉLIVRANCE, pas de l'arrivée. Il faut donc le demander en calculant depuis votre date d'entrée prévue." },
+  { q: "Pour les Émirats Arabes Unis, quel document est nécessaire pour un ressortissant européen ?", opts: ["eVisa à demander en ligne", "Visa ambassade obligatoire", "Aucun — visa accordé automatiquement à l'arrivée", "NZeTA obligatoire"], answer: 2, expl: "Les ressortissants UE reçoivent automatiquement un visa à leur arrivée aux Émirats Arabes Unis (Dubaï, Abu Dhabi). Aucune démarche préalable n'est nécessaire." },
+  { q: "En cas de morsure d'animal (chien, singe) à Bali ou en Asie, quelle est la bonne attitude ?", opts: ["Attendre d'être rentré en France pour consulter", "Signaler à bord et consulter en urgence même depuis le navire", "Désinfecter avec de l'alcool et observer", "Consulter uniquement si la plaie est profonde"], answer: 1, expl: "La rage est présente en Indonésie et dans plusieurs pays asiatiques. En cas de morsure : lavage immédiat 15 minutes à l'eau savonneuse, puis consultation urgente même à bord du navire MSC." },
+  { q: "Le Jordan Pass est intéressant pour une escale en Jordanie incluant Pétra car :", opts: ["Il est moins cher que le visa seul", "Il inclut le visa ET l'entrée à Pétra, ce qui est plus économique", "Il permet d'éviter les files d'attente uniquement", "Il est obligatoire pour les Européens"], answer: 1, expl: "Le Jordan Pass inclut le visa d'entrée en Jordanie ET l'entrée au site de Pétra. Pour une visite de Pétra, il est généralement plus économique que d'acheter le visa séparément." },
+  { q: "Pour Madagascar, le niveau de la pharmacie à bord MSC est :", opts: ["Excellent — aucune préparation nécessaire", "Bon pour les maladies courantes", "Limitée — la pharmacie MSC est votre principal recours en cas de problème", "Inexistante — prévoir une assurance rapatriement"], answer: 2, expl: "Les infrastructures médicales à Madagascar sont très limitées. La pharmacie du navire MSC est votre principal recours. Signalez tout symptôme fébrile immédiatement à l'infirmerie du bord." },
+  { q: "Quel vaccin est OBLIGATOIRE (et non seulement recommandé) pour certaines escales africaines ?", opts: ["Hépatite A", "Typhoïde", "Fièvre jaune", "Méningite"], answer: 2, expl: "Le certificat de vaccination contre la fièvre jaune peut être exigé à l'entrée dans plusieurs pays africains (Mozambique, Kenya, Tanzanie, Colombie). Sans ce document, vous pouvez être refusé à l'entrée du pays." },
+  { q: "Pour l'Australie, l'ETA se demande via :", opts: ["Le site du gouvernement australien directement", "L'app officielle 'Australian ETA'", "L'ambassade d'Australie", "MSC Croisières s'en charge"], answer: 1, expl: "L'ETA australien se demande uniquement via l'app officielle 'Australian ETA' (disponible sur l'App Store et Google Play), coûte ~20 AUD (~12 €) et est accordé quasi-instantanément." },
+  { q: "Le Zika est particulièrement dangereux pour quel profil de voyageur ?", opts: ["Les personnes âgées de plus de 65 ans", "Les femmes enceintes", "Les enfants de moins de 5 ans", "Les personnes immunodéprimées uniquement"], answer: 1, expl: "Le virus Zika est particulièrement dangereux pour les femmes enceintes car il peut provoquer des malformations graves chez le fœtus (microcéphalie). Les femmes enceintes ou souhaitant le devenir doivent consulter un médecin avant tout voyage en zone Zika." },
+  { q: "Combien de semaines à l'avance faut-il idéalement planifier ses vaccins avant une croisière longue courrier ?", opts: ["1 semaine suffit", "2-3 semaines", "6 à 8 semaines minimum", "Les vaccins ne sont jamais urgents"], answer: 2, expl: "Il faut idéalement consulter un centre de vaccinations internationales 6 à 8 semaines avant le départ. Certains vaccins nécessitent plusieurs doses espacées dans le temps pour être efficaces." },
+  { q: "La Carte Européenne d'Assurance Maladie (CEAM) est-elle valable au Royaume-Uni après le Brexit ?", opts: ["Oui, toujours valable", "Non — prévoir une assurance voyage spécifique", "Oui, mais seulement dans les hôpitaux NHS", "Non, mais MSC couvre les soins au Royaume-Uni"], answer: 1, expl: "Depuis le Brexit, la CEAM n'est plus valable au Royaume-Uni. Il faut obligatoirement prévoir une assurance voyage couvrant les soins médicaux pour toute escale ou séjour en Grande-Bretagne." },
+  { q: "Le mal des montagnes peut survenir lors d'une excursion à partir de quelle altitude ?", opts: ["À partir de 1000 mètres", "À partir de 2500 mètres", "À partir de 4000 mètres", "Uniquement au-dessus de 5000 mètres"], answer: 1, expl: "Le mal des montagnes (ou MAM) peut survenir dès 2500 mètres d'altitude. Lors d'excursions à Cuzco (Pérou, 3400m) ou Quito (Équateur, 2850m), il faut s'acclimater progressivement et descendre immédiatement en cas de symptômes." },
+  { q: "Pour la Nouvelle-Zélande, en plus du NZeTA, quelle taxe est obligatoire ?", opts: ["Taxe de bienvenue (~10 NZD)", "Taxe internationale de conservation (~35 NZD)", "Taxe de débarquement (~50 NZD)", "Aucune taxe supplémentaire"], answer: 1, expl: "En plus du NZeTA (~17 NZD), les visiteurs doivent payer une taxe internationale de conservation de ~35 NZD. Les deux peuvent être payées ensemble lors de la demande de NZeTA sur immigration.govt.nz." },
+  { q: "Quel est le numéro d'urgence universel en Europe ?", opts: ["999", "911", "112", "15"], answer: 2, expl: "Le 112 est le numéro d'urgence européen universel, disponible dans tous les pays de l'UE ainsi qu'en Norvège et Islande. Il fonctionne même sans crédit sur un téléphone portable." },
+  { q: "Pour éviter la 'turista' en Égypte ou au Maroc, quelle règle est absolue ?", opts: ["Prendre des probiotiques avant de partir", "Ne boire que de l'eau en bouteille capsulée — même pour se brosser les dents", "Éviter les restaurants et manger uniquement à bord", "Prendre des antibiotiques en prévention"], answer: 1, expl: "La règle absolue est de ne boire que de l'eau en bouteille capsulée, y compris pour se brosser les dents. Éviter les glaçons, les crudités non pelées et les sauces. Les gastro-entérites sont très fréquentes dans ces destinations." },
+];
+
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+let currentModule = 'visa';
+let currentZone = 'all';
+let quizState = { idx: 0, score: 0, answered: false, done: false, answeredCount: 0 };
+
+const ZONES = ['Méditerranée', 'Europe du Nord', 'Caraïbes', 'Amérique du Sud', 'Océan Indien', 'Asie', 'Moyen-Orient'];
+
+// ═══════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════
+function showModule(mod) {
+  currentModule = mod;
+  document.querySelectorAll('.nav-item').forEach(n => {
+    if (n.onclick && n.onclick.toString().includes(`'${mod}'`)) n.classList.add('active');
+    else n.classList.remove('active');
+  });
+  document.querySelectorAll('.module-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + mod).classList.add('active');
+
+  const titles = {
+    visa: ['🛂 Visa par destination', 'Passeports européens · Mise à jour 2025'],
+    sante: ['⚕️ Santé & Vaccins par destination', 'Par zone MSC · Mise à jour 2025'],
+    quiz: ['🎯 Quiz de vérification', '20 questions · Testez vos connaissances']
+  };
+  document.getElementById('header-title').textContent = titles[mod][0];
+  document.getElementById('header-sub').textContent = titles[mod][1];
+
+  if (mod === 'quiz' && !quizState.done && quizState.answeredCount === 0) renderQuiz();
+}
+
+function setZoneNav(el) {
+  // On force le module visa ou sante si on est sur quiz
+  if (currentModule === 'quiz') showModule('visa');
+}
+
+function filterZone(zone) {
+  currentZone = zone;
+  if (currentModule === 'quiz') showModule('visa');
+  renderVisaCards();
+  renderSanteCards();
+  // Sync zone tabs
+  document.querySelectorAll('.zone-tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.zone === zone);
+  });
+}
+
+// ═══════════════════════════════════════════
+// VISA MODULE
+// ═══════════════════════════════════════════
+function buildTabs(containerId, onSelect) {
+  const wrap = document.getElementById(containerId);
+  wrap.innerHTML = '';
+  const allTab = document.createElement('div');
+  allTab.className = 'zone-tab active';
+  allTab.dataset.zone = 'all';
+  allTab.textContent = 'Toutes';
+  allTab.onclick = () => { currentZone = 'all'; syncTabs(); onSelect(); };
+  wrap.appendChild(allTab);
+  ZONES.forEach(z => {
+    const t = document.createElement('div');
+    t.className = 'zone-tab';
+    t.dataset.zone = z;
+    t.textContent = z;
+    t.onclick = () => { currentZone = z; syncTabs(); onSelect(); };
+    wrap.appendChild(t);
+  });
+}
+
+function syncTabs() {
+  document.querySelectorAll('.zone-tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.zone === currentZone);
+  });
+}
+
+function renderVisaStats() {
+  const data = VISA_DATA;
+  const g = data.filter(d => d.badge === 'green').length;
+  const o = data.filter(d => d.badge === 'orange').length;
+  const r = data.filter(d => d.badge === 'red').length;
+  document.getElementById('visa-stats').innerHTML = `
+    <div class="stat-pill"><div class="stat-pill-dot" style="background:#2E7D52"></div><div class="stat-pill-num">${g}</div><div class="stat-pill-label">Sans visa</div></div>
+    <div class="stat-pill"><div class="stat-pill-dot" style="background:#E07B39"></div><div class="stat-pill-num">${o}</div><div class="stat-pill-label">Autorisation requise</div></div>
+    <div class="stat-pill"><div class="stat-pill-dot" style="background:#C0392B"></div><div class="stat-pill-num">${r}</div><div class="stat-pill-label">Visa obligatoire</div></div>
+  `;
+}
+
+function renderVisaCards() {
+  const search = document.getElementById('visa-search').value.toLowerCase();
+  let data = VISA_DATA;
+  if (currentZone !== 'all') data = data.filter(d => d.zone === currentZone);
+  if (search) data = data.filter(d => d.name.toLowerCase().includes(search) || d.zone.toLowerCase().includes(search));
+
+  const grid = document.getElementById('visa-grid');
+  if (!data.length) {
+    grid.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🔍</div><p>Aucun résultat pour cette recherche</p></div>';
+    return;
+  }
+
+  grid.innerHTML = data.map((d, i) => `
+    <div class="country-card badge-${d.badge}" onclick="showVisaDetail(${VISA_DATA.indexOf(d)})">
+      <div class="card-header">
+        <div><span class="card-flag">${d.flag}</span><span class="card-name">${d.name}</span></div>
+        <span class="card-badge ${d.badge}">${d.badge==='green'?'Pas de visa':d.badge==='orange'?'Autorisation':'Visa obligatoire'}</span>
+      </div>
+      <div class="card-body">
+        <div><div class="card-field-label">Type</div><div class="card-field-value">${d.type}</div></div>
+        <div><div class="card-field-label">Coût</div><div class="card-field-value">${d.cout}</div></div>
+        <div><div class="card-field-label">Délai</div><div class="card-field-value">${d.delai}</div></div>
+        <div><div class="card-field-label">Zone</div><div class="card-field-value">${d.zone}</div></div>
+      </div>
+      ${d.alerte ? `<div class="card-alert">⚠ ${d.alerte}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+function showVisaDetail(idx) {
+  const d = VISA_DATA[idx];
+  const box = document.getElementById('detail-box');
+  box.innerHTML = `
+    <div class="detail-top">
+      <button class="detail-close" onclick="closeDetail()">✕</button>
+      <div class="detail-flag-name"><span class="detail-flag">${d.flag}</span><span class="detail-name">${d.name}</span></div>
+      <div class="detail-zone">📍 ${d.zone}</div>
+    </div>
+    <div class="detail-body">
+      <div class="detail-section-title">🛂 Informations Visa</div>
+      <div class="detail-row"><span class="detail-row-label">Type de visa</span><span class="detail-row-value">${d.type}</span></div>
+      <div class="detail-row"><span class="detail-row-label">Coût</span><span class="detail-row-value">${d.cout}</span></div>
+      <div class="detail-row"><span class="detail-row-label">Délai d'obtention</span><span class="detail-row-value">${d.delai}</span></div>
+      ${d.site ? `<div class="detail-row"><span class="detail-row-label">Site officiel</span><span class="detail-row-value"><a href="https://${d.site}" target="_blank" class="detail-link">🔗 ${d.site}</a></span></div>` : ''}
+      <div class="detail-row"><span class="detail-row-label">Statut</span><span class="detail-row-value">
+        <span class="card-badge ${d.badge}">${d.badge==='green'?'Pas de visa requis':d.badge==='orange'?'Autorisation requise':'Visa obligatoire'}</span>
+      </span></div>
+      ${d.alerte ? `<div class="detail-alert">⚠ ${d.alerte}</div>` : ''}
+      <div class="detail-section-title" style="margin-top:20px">📋 Conseils pratiques</div>
+      <div class="detail-row"><span class="detail-row-label">Passeports</span><span class="detail-row-value">Tous passeports européens (UE + Suisse, Norvège)</span></div>
+      <div class="detail-row"><span class="detail-row-label">Mise à jour</span><span class="detail-row-value">2025 — vérifiez les conditions officielles avant départ</span></div>
+    </div>
+  `;
+  document.getElementById('detail-overlay').classList.add('open');
+}
+
+// ═══════════════════════════════════════════
+// SANTÉ MODULE
+// ═══════════════════════════════════════════
+function renderSanteStats() {
+  const data = SANTE_DATA;
+  const g = data.filter(d => d.badge === 'green').length;
+  const o = data.filter(d => d.badge === 'orange').length;
+  const r = data.filter(d => d.badge === 'red').length;
+  document.getElementById('sante-stats').innerHTML = `
+    <div class="stat-pill"><div class="stat-pill-dot" style="background:#2E7D52"></div><div class="stat-pill-num">${g}</div><div class="stat-pill-label">Risque faible</div></div>
+    <div class="stat-pill"><div class="stat-pill-dot" style="background:#E07B39"></div><div class="stat-pill-num">${o}</div><div class="stat-pill-label">Vigilance modérée</div></div>
+    <div class="stat-pill"><div class="stat-pill-dot" style="background:#C0392B"></div><div class="stat-pill-num">${r}</div><div class="stat-pill-label">Vigilance élevée</div></div>
+  `;
+}
+
+function renderSanteCards() {
+  const search = document.getElementById('sante-search').value.toLowerCase();
+  let data = SANTE_DATA;
+  if (currentZone !== 'all') data = data.filter(d => d.zone === currentZone);
+  if (search) data = data.filter(d => d.name.toLowerCase().includes(search) || d.zone.toLowerCase().includes(search));
+
+  const grid = document.getElementById('sante-grid');
+  if (!data.length) {
+    grid.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🔍</div><p>Aucun résultat pour cette recherche</p></div>';
+    return;
+  }
+
+  grid.innerHTML = data.map((d) => `
+    <div class="country-card badge-${d.badge}" onclick="showSanteDetail(${SANTE_DATA.indexOf(d)})">
+      <div class="card-header">
+        <div><span class="card-flag">${d.flag}</span><span class="card-name">${d.name}</span></div>
+        <span class="card-badge ${d.badge}">${d.badge==='green'?'Risque faible':d.badge==='orange'?'Vigilance mod.':'Vigilance élevée'}</span>
+      </div>
+      <div class="card-body">
+        <div><div class="card-field-label">Vaccins obligatoires</div><div class="card-field-value">${d.vaccins_oblig}</div></div>
+        <div><div class="card-field-label">Vaccins recommandés</div><div class="card-field-value">${d.vaccins_recomm}</div></div>
+        <div><div class="card-field-label">Risques principaux</div><div class="card-field-value">${d.risques.substring(0,60)}${d.risques.length>60?'…':''}</div></div>
+        <div><div class="card-field-label">Urgences</div><div class="card-field-value">${d.urgence}</div></div>
+      </div>
+      ${d.alerte ? `<div class="card-alert">⚠ ${d.alerte}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+function showSanteDetail(idx) {
+  const d = SANTE_DATA[idx];
+  const box = document.getElementById('detail-box');
+  box.innerHTML = `
+    <div class="detail-top">
+      <button class="detail-close" onclick="closeDetail()">✕</button>
+      <div class="detail-flag-name"><span class="detail-flag">${d.flag}</span><span class="detail-name">${d.name}</span></div>
+      <div class="detail-zone">📍 ${d.zone}</div>
+    </div>
+    <div class="detail-body">
+      <div class="detail-section-title">💉 Vaccinations</div>
+      <div class="detail-row"><span class="detail-row-label">Vaccins obligatoires</span><span class="detail-row-value">${d.vaccins_oblig}</span></div>
+      <div class="detail-row"><span class="detail-row-label">Vaccins recommandés</span><span class="detail-row-value">${d.vaccins_recomm}</span></div>
+
+      <div class="detail-section-title">⚠️ Risques sanitaires</div>
+      <div class="detail-row"><span class="detail-row-label">Risques principaux</span><span class="detail-row-value">${d.risques}</span></div>
+      <div class="detail-row"><span class="detail-row-label">Pharmacie à bord</span><span class="detail-row-value">${d.pharmacie}</span></div>
+      <div class="detail-row"><span class="detail-row-label">Urgences locales</span><span class="detail-row-value">${d.urgence}</span></div>
+      <div class="detail-row"><span class="detail-row-label">Niveau de risque</span><span class="detail-row-value">
+        <span class="card-badge ${d.badge}">${d.badge==='green'?'Risque faible':d.badge==='orange'?'Vigilance modérée':'Vigilance élevée'}</span>
+      </span></div>
+      ${d.alerte ? `<div class="detail-alert">⚠ ${d.alerte}</div>` : ''}
+
+      <div class="detail-section-title">📋 À faire avant le départ</div>
+      <div class="detail-row"><span class="detail-row-label">Délai recommandé</span><span class="detail-row-value">Consulter un centre de vaccination 6 à 8 semaines avant le départ</span></div>
+      <div class="detail-row"><span class="detail-row-label">Documents</span><span class="detail-row-value">Carnet de vaccination international à conserver pendant tout le voyage</span></div>
+    </div>
+  `;
+  document.getElementById('detail-overlay').classList.add('open');
+}
+
+function closeDetail(e) {
+  if (!e || e.target === document.getElementById('detail-overlay')) {
+    document.getElementById('detail-overlay').classList.remove('open');
+  }
+}
+
+// ═══════════════════════════════════════════
+// QUIZ MODULE
+// ═══════════════════════════════════════════
+function renderQuiz() {
+  const container = document.getElementById('quiz-container');
+  if (quizState.done) { renderQuizResult(); return; }
+
+  const q = QUIZ_DATA[quizState.idx];
+  const pct = (quizState.idx / QUIZ_DATA.length) * 100;
+  const letters = ['A', 'B', 'C', 'D'];
+
+  container.innerHTML = `
+    <div class="quiz-header">
+      <h2>Quiz Visa & Santé MSC</h2>
+      <p>Testez vos connaissances sur les formalités et la santé en croisière</p>
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+      <div class="quiz-q-num">Question ${quizState.idx + 1} / ${QUIZ_DATA.length} · Score : ${quizState.score}</div>
+    </div>
+    <div class="quiz-card">
+      <div class="quiz-question">${q.q}</div>
+      <div class="quiz-options">
+        ${q.opts.map((o, i) => `
+          <div class="quiz-option" id="opt-${i}" onclick="answerQuiz(${i})">
+            <span class="quiz-option-letter">${letters[i]}</span>
+            ${o}
+          </div>
+        `).join('')}
+      </div>
+      <div class="quiz-explanation" id="quiz-expl">${q.expl}</div>
+    </div>
+    <div class="quiz-nav">
+      <button class="btn btn-primary" id="btn-next" onclick="nextQuiz()" disabled>
+        ${quizState.idx < QUIZ_DATA.length - 1 ? 'Question suivante →' : 'Voir mon score'}
+      </button>
+    </div>
+  `;
+}
+
+function answerQuiz(selected) {
+  if (quizState.answered) return;
+  quizState.answered = true;
+  quizState.answeredCount++;
+
+  const q = QUIZ_DATA[quizState.idx];
+  const opts = document.querySelectorAll('.quiz-option');
+  opts.forEach((o, i) => {
+    o.classList.add('disabled');
+    if (i === q.answer) o.classList.add('correct');
+    else if (i === selected && i !== q.answer) o.classList.add('wrong');
+  });
+
+  if (selected === q.answer) quizState.score++;
+  document.getElementById('quiz-expl').classList.add('show');
+  document.getElementById('btn-next').disabled = false;
+
+  // Update sidebar progress
+  const pct = (quizState.answeredCount / QUIZ_DATA.length) * 100;
+  document.getElementById('sidebar-progress').style.width = pct + '%';
+  document.getElementById('sidebar-progress-text').textContent = `${quizState.answeredCount} / ${QUIZ_DATA.length} questions`;
+}
+
+function nextQuiz() {
+  quizState.idx++;
+  quizState.answered = false;
+  if (quizState.idx >= QUIZ_DATA.length) {
+    quizState.done = true;
+    renderQuizResult();
+  } else {
+    renderQuiz();
+  }
+}
+
+function renderQuizResult() {
+  const pct = Math.round((quizState.score / QUIZ_DATA.length) * 100);
+  let stars = pct >= 80 ? '⭐⭐⭐' : pct >= 60 ? '⭐⭐' : '⭐';
+  let msg = pct >= 80
+    ? 'Excellent ! Vous maîtrisez parfaitement les formalités et la santé en croisière MSC. Vous êtes prêt à conseiller vos clients.'
+    : pct >= 60
+    ? 'Bon résultat ! Quelques points à revoir, notamment sur les zones à risque sanitaire élevé et les autorisations électroniques.'
+    : 'Des révisions s\'imposent. Consultez les modules Visa et Santé pour revoir les pays à risque et les formalités obligatoires.';
+
+  document.getElementById('quiz-container').innerHTML = `
+    <div class="quiz-header">
+      <h2>Quiz terminé !</h2>
+      <p>Voici votre résultat final</p>
+    </div>
+    <div class="quiz-result">
+      <div class="quiz-stars">${stars}</div>
+      <div class="quiz-result-score">${quizState.score}<span style="font-size:32px;color:#ABA69A"> / ${QUIZ_DATA.length}</span></div>
+      <div class="quiz-result-label">${pct}% de bonnes réponses</div>
+      <div class="quiz-result-msg">${msg}</div>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-gold" onclick="restartQuiz()">🔄 Recommencer le quiz</button>
+        <button class="btn btn-primary" onclick="showModule('visa')">📚 Revoir les fiches Visa</button>
+        <button class="btn btn-primary" onclick="showModule('sante')">⚕️ Revoir les fiches Santé</button>
+      </div>
+    </div>
+  `;
+}
+
+function restartQuiz() {
+  quizState = { idx: 0, score: 0, answered: false, done: false, answeredCount: 0 };
+  document.getElementById('sidebar-progress').style.width = '0%';
+  document.getElementById('sidebar-progress-text').textContent = '0 / 20 questions';
+  renderQuiz();
+}
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+buildTabs('visa-tabs', renderVisaCards);
+buildTabs('sante-tabs', renderSanteCards);
+renderVisaStats();
+renderSanteStats();
+renderVisaCards();
+renderSanteCards();
+</script>
+</body>
+</html>
